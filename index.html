@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Aunty ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f0c29;
+            --bg-light: #302b63;
+            --text-main: #ffffff;
+            --text-muted: #e0e0e0;
+            --gold-accent: #f8c291;
+            --red-accent: #e55039;
+            --glow-color: rgba(248, 194, 145, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 50%, #24243e 100%);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            transition: opacity 0.8s ease;
+        }
+
+        .hero h2 {
+            font-weight: 300;
+            letter-spacing: 4px;
+            font-size: 1.2rem;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.5rem;
+            color: var(--text-main);
+            text-shadow: 0 0 20px var(--glow-color);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 650px;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .start-btn {
+            background: transparent;
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-accent);
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px transparent;
+        }
+
+        .start-btn:hover {
+            background: var(--gold-accent);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px var(--glow-color);
+            transform: translateY(-3px);
+        }
+
+        .prayers-container {
+            display: none; 
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .prayer-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(248, 194, 145, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .prayer-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .prayer-number {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--gold-accent);
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(248, 194, 145, 0.2);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .prayer-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            font-weight: 300;
+        }
+
+        .heart-icon {
+            color: var(--red-accent);
+            font-size: 1.1rem;
+            animation: heartbeat 2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 28%, 70% { transform: scale(1); }
+            14%, 42% { transform: scale(1.2); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-family: 'Cinzel', serif;
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .prayer-text { font-size: 1.05rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero" id="hero-section">
+        <h2>With Love and Respect</h2>
+        <h1>Happy Birthday Aunty</h1>
+        <p>
+            Aap hamesha khush rho. 
+            Aapke life mai kabhi koi problem na aaye, aap aur aapki family hamesha khush rhe. <br>
+            <strong>"SORRY MAI AA KE WISH NHI KAR PAYA"</strong>
+        </p>
+        <button class="start-btn" onclick="revealPrayers()">GIFT jo manga hu bhagwan se ❤️</button>
+    </div>
+
+    <div class="prayers-container" id="prayers-container"></div>
+
+    <footer id="main-footer">
+        <p>Hamesha aapki azaadi, khushi aur sehat ki dua ke sath.</p>
+        <p>Happy Birthday Aunty! ✨</p>
+    </footer>
+
+    <script>
+        const prayers = [
+            "Aunty, aap mere dost ki mummy ho, par respect aapke liye dil se bilkul maa jaisi aati hai.",
+            "Bhagwan kare aapki umar bohot lambi ho aur aap hamesha bilkul swasth rahein.",
+            "Aapke aangan mein hamesha khushiyon ki dhoop khili rahe, aur koi gum paas na aaye.",
+            "Jis tarah aapne hum doston ko hamesha khana khilaya hai, bhagwan aapke ghar mein hamesha barkat rakhe.",
+            "Aapki muskurahat se is ghar ki ronak hai, ye muskurahat kabhi kam na ho.",
+            "Main dua karta hu ki aapke ghar ke darwaze par kabhi koi badi problem dastak na de.",
+            "Aap hamesha tension-free rahein aur apni zindagi ka har din enjoy karein.",
+            "Aapne hume hamesha apne bachon jaisa samjha hai, iske liye bohot sara Thank You Aunty.",
+            "Ishwar kare aapko duniya ki har wo khushi mile jo aap deserve karti hain.",
+            "Aapka aashirwad hamesha is pariwar aur hum doston par aise hi bana rahe.",
+            "Bhagwan se prarthna hai ki aapka har din pichle din se zyada khubsurat aur pyara ho.",
+            "Zindagi ki bhag-daud mein aapko hamesha sukoon aur shanti mile.",
+            "Aapke hath ke khane mein jo jadoo aur pyar hai, wo duniya ke kisi hotel mein nahi milta.",
+            "Aapki sehat ek chattan ki tarah mazboot rahe, aur medicines ki kabhi zarurat hi na pade.",
+            "Aapka ghar hamesha mehmaano aur apno ki hasi-khushi se goonjta rahe.",
+            "Koi dukh ya pareshani aapko ya aapke pariwar ko kabhi touch bhi na kar paye.",
+            "Aap jis aangan mein khadi hon, wahan hamesha positive energy bani rahe.",
+            "Bhagwan kare aapka waqt hamesha aapke hisaab se chale, aur sab kuch 'So Good' rahe.",
+            "Zindagi mein chahe kitne bhi saal guzar jayein, aap hamesha aisi hi pyari aur energetic rahein.",
+            "Hamari aage ki success aur khushiyon mein aapka khush rehna sabse zaruri hai.",
+            "Aapne pure ghar ko ek dhaage mein piro kar rakha hai, bhagwan aapko bohot taqat de.",
+            "Kash duniya ke saare phool aapke raste mein biche hon, aur kaante hamesha ke liye hat jayein.",
+            "Jab bhi aap bhagwan se kuch maangein, toh bina maange hi aapki har mannat poori ho jaye.",
+            "Aapke chehre ka glow aur aapki khoobsurti waqt ke sath aur badhti jaye!",
+            "Dua hai ki aap hamesha apne pariwar ko hasta-khelta aur aage badhta hua dekhein.",
+            "Aapki duaaon mein itni taqat hai ki wo kisi ki bhi takdeer badal sakti hain.",
+            "Main bhagwan se maangta hu ki aapko kabhi rona na pade, siwaye khushi ke aansuon ke.",
+            "Aapke ghar ki dehleez par hamesha shanti (peace) aur samriddhi (prosperity) ka vaas ho.",
+            "Aap hamesha aise hi sabko pyar aur ashirwad deti rahein, hume aapki bohot zarurat hai.",
+            "Bhagwan aapko itni umar de ki aap apne bacchon ke bacchon ko bhi bade hote dekhein.",
+            "Zindagi ka har aane wala saal aapke liye dher saari nayi khushiyan lekar aaye.",
+            "Aapke dil mein jo bhi choti badi wish ho, wo is saal zaroor poori ho jaye.",
+            "Main bhagwan ko shukriya kehta hu ki mere dost ko aap jaisi itni achhi mummy mili.",
+            "Aapne hum doston ki itni galtiyan maaf ki hain, aap sach mein bohot bade dil wali hain.",
+            "Aap jahan bhi jayein, wahan sirf izzat, samman aur pyar hi pyar mile.",
+            "Aapko duniya ki sabse achhi neend aaye, aur dimaag hamesha tension-mukt rahe.",
+            "Aapka har din ek tyohar ki tarah ho, jisme sirf khushiyan aur celebrations hon.",
+            "Koi bhi buri nazar aapko ya aapke khubsurat ghar ko kabhi chhu na paye.",
+            "Bhagwan kare ki aane wale samay mein sab kuch aapke favor mein ho.",
+            "Aapki sehat ko kisi ki nazar na lage, aur aap hamesha fit aur active rahein.",
+            "Meri ye sabhi duaen seedhi us upar wale tak jayein aur turant qubool ho jayein.",
+            "Aap bina kisi dar (fear) aur tension ke apni aage ki zindagi poori azaadi se jeeyen.",
+            "Hum doston ke baare mein itna sochne aur hume guide karne ke liye, Thank You.",
+            "Aapka har din itna achha ho ki raat ko sone se pehle aapke chehre par smile ho.",
+            "Aapki lambi aur khush-haal umar ke liye main bhagwan se sacche dil se pray karta hu.",
+            "Aapko kabhi kisi cheez ka koi compromise na karna pade apni life mein.",
+            "Zindagi ke har safar mein aapke sath aur aapka margdarshan hum sab ko milta rahe.",
+            "Aapke bina kisi bhi tyohar ya function mein wo raunak nahi aati Aunty.",
+            "Bhagwan hamesha aapke aage ek shield ban kar khada rahe.",
+            "Aapke pairon ke aage se saari rukawatein hamesha ke liye hat jayein.",
+            "Hum aasha karte hain ki aap aur zyada trips par jayein aur life ko enjoy karein.",
+            "Aapne hamesha apne bacchon aur gharwalon ke liye apna sab kuch diya hai, ab aapke enjoy karne ka waqt hai.",
+            "Aap jis jagah par hain, wahan sirf pyar aur khushi ka hi adhikaar hona chahiye.",
+            "Aapki baatein sun kar hamesha bohot himmat aur aaram milta hai.",
+            "Dua karta hu ki aapki har takleef aaj se khatam ho jaye aur naya chapter shuru ho.",
+            "Aapka ghar hamesha hara-bhara rahe, exactly waise hi jaise aapne usko banaya hai.",
+            "Bhagwan ki kripa aapke aur uncle ke upar hamesha bani rahe.",
+            "Aapki umar ko waqt aur kisi ki nazar ki qaid na ho kabhi.",
+            "Aap is duniya ki sabse sweetest aunty hain, isme koi doubt nahi hai.",
+            "Mai chahta hu ki zindagi mein kabhi aapko akela pan feel na ho, hum sab aapke sath hain.",
+            "Aapko zindagi ka har bada-chota sukh milna chahiye.",
+            "Zindagi mein sab badal jaye, par aapka ye pyara sa nature kabhi na badle.",
+            "Meri taraf se aapko bohot sara pyar aur respect hamesha rahega.",
+            "Bhagwan kare ki aaj ka din aapke liye bohot, bohot special aur yaadgaar ban jaye.",
+            "Aap jis tarah muskurati hain, wo kisi ke bhi din ko achha banane ke liye kaafi hai.",
+            "Aapki har wish, har dream, aaj ke is janamdin par sach ho jaye.",
+            "Mai hamesha pray karunga ki aapka mind ekdam fresh aur shaant rahe.",
+            "Dua hai ki aap apne pure pariwar ke sath hamesha haste-gaate hue zindagi bitayein.",
+            "Koi bhi bimari aapke aas paas bhatakne ki himmat na kare, ye mera strong prayer hai.",
+            "Aapke ghar ka vatavaran hamesha positive energy aur sukoon se bhara rahe.",
+            "Har baar jab main aapke ghar aau, toh aapko khush aur haste hue hi dekhu.",
+            "Bhagwan ki sabse achhi blessings aaj asmaan se direct aapke upar aayen.",
+            "Aap sach mein apne pariwar ki backbone aur sabse badi strength ho.",
+            "Aapke bete/beti ka dost hone ke naate, main aapki utni hi fikar karta hu.",
+            "Zindagi ki bhag-daud mein, I hope aap apne khud ke liye bhi waqt nikalein.",
+            "Bhagwan aapko har subah ek nayi aur fresh energy ke sath uthaye.",
+            "Aap is society aur hamare friend circle ke liye bhi ek maa ki tarah ho.",
+            "Mujhe umeed hai ki aane wale saal aapko bohot saari nayi aur achhi memories denge.",
+            "Aapke bina mere dost ki zindagi incomplete hai, you are the best mom for them.",
+            "Aapka hath hamare sir par rehna, dhoop mein thandi chhanw jaisa hai bilkul.",
+            "Bhagwan aapki aur aapke pariwar ki hamesha raksha kare, har aafat se.",
+            "Meri ye choti si dua hai ki aapke ghar ka har sadasya hamesha aapse juda rahe.",
+            "Aapne life mein jo bhi struggles kiye hain, bhagwan un sab ka meetha fal aapko aaj de.",
+            "Aap ek sachhi aur nek dil insaan hain, aapke sath sirf acha hi hona chahiye.",
+            "Bhagwan kare aapka waqt hamesha aapka hi gulam rahe, jo aap chaho wahi ho.",
+            "Is special birthday par, main aapko bas health, peace aur bohot sara pyar bhej raha hu.",
+            "Aap jis anmol (precious) tarah se hamari dekh-bhal karti hain, uski koi keemat nahi.",
+            "Mai hamesha aapke liye khada rahunga, jab bhi aapko ya mere dost ko zarurat ho.",
+            "Dua karta hu ki bhagwan aapko us se bhi zyada khushi de jitni aapne dusron ko di hai.",
+            "Zindagi ki har musibat aapke paas aane se pehle apna rasta badal le.",
+            "Aap bilkul tanaav-mukt (stress-free) rahiye aur life ko uske best form mein enjoy kijiye.",
+            "Mujhe pura yakeen hai ki bhagwan aap jaisi nek rooh ki har dua sunta hai.",
+            "Har janamdin aapke pichle janamdin se 100 guna zyada special aur happy ho.",
+            "Aapke ghar ki chai aur aapka pyar, dono hamesha dil ko sukoon dete hain.",
+            "Bhagwan aapko duniya ke har kone se respect aur success dilaye.",
+            "Aapki aur uncle ki jodi hamesha aisi hi khubsurat aur mazboot bani rahe.",
+            "Aap jaise log duniya mein bohot kam hote hain, I am lucky to know you Aunty.",
+            "Aapka aane wala har ek pal khushiyon se over-flow hota rahe.",
+            "Aap hamesha, hamesha, hamesha khush rahein, koi tension aapko touch na kare.",
+            "Happy Birthday meri sabse pyari aur respected Aunty. Have the best day ever!"
+        ];
+
+        function revealPrayers() {
+            const hero = document.getElementById('hero-section');
+            const container = document.getElementById('prayers-container');
+            
+            // Step 1: Fade out the hero section
+            hero.style.opacity = '0';
+            
+            setTimeout(() => {
+                // Step 2: Hide hero and show container
+                hero.style.display = 'none';
+                container.style.display = 'block';
+                
+                // Jump to top so the list starts from the beginning
+                window.scrollTo(0, 0);
+
+                // Step 3: Create cards and animate them one by one
+                prayers.forEach((prayer, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'prayer-card';
+                    
+                    card.innerHTML = `
+                        <div class="prayer-number">Dua #${index + 1}</div>
+                        <p class="prayer-text">
+                            ${prayer} <span class="heart-icon">❤️</span>
+                        </p>
+                    `;
+                    
+                    container.appendChild(card);
+
+                    // Delay each card slightly to create a "waterfall" effect
+                    setTimeout(() => {
+                        card.classList.add('visible');
+                    }, 100 * index); 
+                });
+                
+            }, 800); 
+        }
+    </script>
+</body>
+</html>
